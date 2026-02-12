@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Lovely Crush ❤️</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: #fff0f3;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Mencegah scroll saat tombol kabur */
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            width: 350px;
+            z-index: 10;
+        }
+
+        .slide { display: none; }
+        .active { display: block; }
+
+        h1 { color: #ff4d6d; font-size: 1.6rem; margin-bottom: 20px; }
+        p { color: #555; }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .yes-btn { background-color: #ff4d6d; color: white; }
+
+        /* Gaya Tombol No yang akan melayang */
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: fixed; /* Berubah jadi fixed agar bisa gerak bebas di layar */
+            z-index: 999;
+            transition: 0.1s ease;
+        }
+
+        .option-btn {
+            background-color: #ff8fa3;
+            color: white;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .icon { font-size: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="slide1" class="slide active">
+            <div class="icon">💝</div>
+            <h1>Will you be my Valentine, My Lovely Crush?</h1>
+            <div class="btn-container">
+                <button class="yes-btn" onclick="nextSlide(2)">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="slide2" class="slide">
+            <div class="icon">📅</div>
+            <h1>Kapan kamu free?</h1>
+            <p>I'll wait for you on:</p>
+            <button class="option-btn" onclick="nextSlide(3)">
+                14 Februari 2026, 09.00 PM
+            </button>
+        </div>
+
+        <div id="slide3" class="slide">
+            <div class="icon">✨</div>
+            <h1>Mau ngapain kita?</h1>
+            <button class="option-btn" onclick="finish('Muncak')">⛰️ Muncak</button>
+            <button class="option-btn" onclick="finish('Main Letter League')">🎮 Main Letter League</button>
+        </div>
+
+        <div id="slide4" class="slide">
+            <div class="icon">🎉</div>
+            <h1>Yaaay! ❤️</h1>
+            <p id="finalMessage"></p>
+            <p>I'll see you then!</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        // Fungsi yang membuat tombol "No" lari saat didekati kursor
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        // Supaya tidak bisa diklik (untuk HP/Touchscreen)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        function nextSlide(n) {
+            // Hilangkan tombol No agar tidak mengganggu di slide berikutnya
+            if(n > 1) noBtn.style.display = 'none';
+            
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + n).classList.add('active');
+        }
+
+        function finish(choice) {
+            document.getElementById('finalMessage').innerText = "Confirmed for: " + choice;
+            nextSlide(4);
+        }
+    </script>
+
+</body>
+</html>
